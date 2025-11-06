@@ -1,0 +1,51 @@
+﻿@model IEnumerable<MonitoreoProyectos.Models.Proyecto>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<div class="col-md-6">
+    @using (Html.BeginForm("Index", "Proyectos", FormMethod.Get, new { @class = "form-inline float-right" }))
+    {
+        <div class="form-group">
+            <label for="estadoFiltro" class="mr-2">Filtrar por Estado:</label>
+            @Html.TextBox("estadoFiltro", ViewBag.EstadoFiltro as string, new { @class = "form-control mr-2", placeholder = "Ingrese estado" })
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            @Html.ActionLink("Limpiar", "Index", null, new { @class = "btn btn-secondary ml-2" })
+        </div>
+    }
+</div>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaInicio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EstadoGeneral)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaInicio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstadoGeneral)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.Nombre }) |
+                @Html.ActionLink("Details", "Details", new { id = item.Nombre }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.Nombre })
+            </td>
+        </tr>
+    }
+
+</table>
